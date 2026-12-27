@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mavro-black: #111111;
+  --color-mavro-white: #FFFFFF;
+  --color-mavro-lime: #D6FF00;
+  --color-mavro-light: #F4F4F4;
+  --color-mavro-dark: #333333;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F4F4F4;
+  --text-primary: #111111;
+  --text-secondary: #333333;
+  --accent-lime: #D6FF00;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #111111;
+  background-color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Infinite Brand Marquee */
+@keyframes mavro-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-mavro-marquee {
+  display: flex;
+  width: max-content;
+  animation: mavro-marquee 26s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-mavro-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-mavro-marquee {
+    animation: none;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F4F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CCCCCC;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #111111;
+}
+
+/* Range input styling for price filter */
+input[type="range"].mavro-range {
+  accent-color: #111111;
+}
+
+/* Crisp image rendering helper */
+.shoe-image-frame {
+  background-color: #F4F4F4;
+}
+
+/* Hide scrollbars cleanly for horizontal pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
